@@ -1,0 +1,281 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f8f6;
+  --surface: #ffffff;
+  --text: #17211b;
+  --muted: #647067;
+  --line: #dce3dd;
+  --green: #146c43;
+  --green-soft: #dff4e8;
+  --amber: #9a5b00;
+  --amber-soft: #fff0cf;
+  --blue: #2457a6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kicker,
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.kicker {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin-top: 2px;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 13px;
+}
+
+.pill {
+  flex: 0 0 auto;
+  min-width: 72px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pill.is-active {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+main {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 12px;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.switch-row + .switch-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+strong,
+.field > span {
+  display: block;
+  font-weight: 700;
+}
+
+small {
+  display: block;
+  max-width: 245px;
+  margin-top: 2px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+input[type="checkbox"] {
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.field + .field,
+.field + .split-fields,
+.split-fields + .field {
+  margin-top: 12px;
+}
+
+.range-row {
+  display: grid;
+  grid-template-columns: 1fr 72px 24px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.compact-row {
+  display: grid;
+  grid-template-columns: 1fr 24px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.split-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.split-fields .field + .field {
+  margin-top: 0;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+}
+
+input[type="number"],
+select {
+  width: 100%;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+}
+
+input[type="number"] {
+  padding: 4px 6px;
+}
+
+select {
+  margin-top: 8px;
+  padding: 4px 8px;
+}
+
+.unit {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.stat-label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+button {
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #b9c8bd;
+}
+
+.primary-action {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 12px;
+  border-color: var(--green);
+  background: var(--green);
+  color: #ffffff;
+}
+
+.primary-action:disabled {
+  border-color: #b9c8bd;
+  background: #b9c8bd;
+  cursor: wait;
+}
+
+.events {
+  max-height: 150px;
+  overflow: auto;
+}
+
+.events ol {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.events li {
+  display: grid;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.events li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.event-title {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer {
+  min-height: 30px;
+  padding: 0 12px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}

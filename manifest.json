@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Popup Workflow Assistant",
+  "description": "Close repetitive child tabs opened by an armed workflow tab, then return focus to the source tab.",
+  "version": "0.1.0",
+  "permissions": [
+    "activeTab",
+    "debugger",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/auto_continue.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Popup Workflow Assistant"
+  }
+}

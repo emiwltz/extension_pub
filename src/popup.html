@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Popup Workflow Assistant</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="kicker">Popup Guard</p>
+        <h1>Workflow actif</h1>
+      </div>
+      <span id="statusPill" class="pill">Inactif</span>
+    </header>
+
+    <main>
+      <section class="section">
+        <label class="switch-row">
+          <span>
+            <strong>Automatisation</strong>
+            <small>Autorise la fermeture automatique.</small>
+          </span>
+          <input id="enabledInput" type="checkbox" role="switch">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Onglet courant</strong>
+            <small id="tabLabel">Aucun onglet actif detecte.</small>
+          </span>
+          <input id="armedInput" type="checkbox" role="switch">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Auto-continuer</strong>
+            <small id="autoLabel">Ouvre Continuer en boucle controlee.</small>
+          </span>
+          <input id="autoInput" type="checkbox" role="switch">
+        </label>
+
+        <button id="launchButton" class="primary-action" type="button">
+          Lancer l'execution
+        </button>
+      </section>
+
+      <section class="section">
+        <label class="field">
+          <span>Delai avant fermeture</span>
+          <div class="range-row">
+            <input id="delayRange" type="range" min="250" max="8000" step="250">
+            <input id="delayInput" type="number" min="250" max="10000" step="250">
+            <span class="unit">ms</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Mode de detection</span>
+          <select id="modeInput">
+            <option value="smart">Smart: onglet enfant suspect</option>
+            <option value="opener">Strict workflow: tout onglet enfant</option>
+          </select>
+        </label>
+
+        <div class="split-fields">
+          <label class="field">
+            <span>Pause entre cycles</span>
+            <div class="compact-row">
+              <input id="autoIntervalInput" type="number" min="500" max="30000" step="250">
+              <span class="unit">ms</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Repetitions max</span>
+            <input id="maxAutoClicksInput" type="number" min="1" max="100" step="1">
+          </label>
+        </div>
+      </section>
+
+      <section class="section stats">
+        <div>
+          <span class="stat-value" id="closedCount">0</span>
+          <span class="stat-label">onglet(s) ferme(s)</span>
+          <span class="stat-label" id="autoCount">0 cycle(s) auto</span>
+        </div>
+        <button id="resetButton" type="button">Reset</button>
+      </section>
+
+      <section class="section events">
+        <h2>Dernieres actions</h2>
+        <ol id="eventsList"></ol>
+      </section>
+    </main>
+
+    <footer id="message" aria-live="polite"></footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
